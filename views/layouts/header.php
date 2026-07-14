@@ -16,13 +16,9 @@
             <nav>
                 <ul>
                     <li><a href="index.php">Accueil</a></li>
-                    <?php
-                    require_once 'config/database.php';
-                    $stmt = $pdo->query("SELECT * FROM Categorie ORDER BY libelle");
-                    while($cat = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                        echo '<li><a href="index.php?categorie=' . $cat['id'] . '">' . htmlspecialchars($cat['libelle']) . '</a></li>';
-                    }
-                    ?>
+                    <?php foreach ($categories as $cat): ?>
+                    <li><a href="index.php?categorie=<?php echo $cat['id']; ?>"><?php echo htmlspecialchars($cat['libelle']); ?></a></li>
+                    <?php endforeach; ?>
                 </ul>
             </nav>
         </div>
